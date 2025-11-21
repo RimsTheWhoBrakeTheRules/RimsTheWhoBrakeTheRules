@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malang - JAKER Travel Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            font-family: 'Poppins', Arial, sans-serif;
+            height: 100%;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            background: #fff;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: white;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            color: #ff6b35;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff6b35;
+        }
+
+        nav a.explore {
+            background-color: #ff6b35;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        nav a.explore:hover {
+            background-color: #e55a2b;
+            transform: scale(1.05);
+        }
+
+        .hero-destination {
+            height: 70vh;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)),
+                url('malang3.png') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1024px;
+            width: 100%;
+        }
+
+        .hero-destination h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .hero-destination p {
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .about-section {
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('wisata-kota-malang.jpg') no-repeat center center/cover;
+            padding: 80px 20px;
+            position: relative;
+            margin: 0;
+            color: white;
+        }
+
+        .about-section .section-title {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .about-section .about-text {
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 0;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 3rem;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .attraction-section {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffffff 100%);
+            padding: 80px 20px;
+        }
+
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .attraction-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .attraction-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .attraction-content {
+            padding: 20px;
+        }
+
+        .attraction-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .attraction-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .itinerary {
+            background: #f8f9fa;
+            padding: 50px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+
+        .itinerary h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .itinerary-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .itinerary-time {
+            font-weight: bold;
+            color: #ff6b35;
+            min-width: 80px;
+        }
+
+        .itinerary-desc {
+            color: #666;
+            margin-left: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .back-btn:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            
+            .hero-destination h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-destination p {
+                font-size: 1.1rem;
+            }
+            
+            .about-section,
+            .content-section {
+                padding: 60px 15px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .attractions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .itinerary {
+                padding: 30px 20px;
+            }
+        }
+        .itinerary-item {
+            cursor: pointer;
+            transition: all 0.3s ease; 
+        }
+        .itinerary-item:hover {
+            transform: translateX(5px);
+            background: #fff5f0;
+        }
+        .itinerary-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index:2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            
+        }
+        .itinerary-modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .itinerary-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #333;
+            transition: color 0.3s;
+        }
+        .itinerary-close:hover {
+            color: #ff6b35;
+        }
+        .modal-time {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+        }
+        .modal-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .modal-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .modal-details h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+           
+    </style>
+</head>
+<body>
+    <div class="fade-overlay"></div>
+    
+    <header>
+        <div class="logo">JAKER</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#attractions">Attractions</a>
+            <a href="#itinerary">Itinerary</a>
+            <a href="index.html" class="explore">Back to Home</a>
+        </nav>
+    </header>
+
+    <section class="hero-destination">
+        <div class="hero-content">
+            <h1>Explore Malang gk sihh</h1>
+            <p>Kota Pahlawan dengan segudang cerita heroik dan keindahan modern</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2 class="section-title">Tentang Malang</h2>
+        <p class="about-text">
+            Malang, kota yang dijuluki Kota Dingin, tidak hanya tentang hawa sejuk dan pemandangan gunung yang memesona. Di balik tutupan kabut paginya, 
+            tersimpan jiwa yang lembut dan penuh seni. Setiap jalan berliku dan turun-naiknya berbisik tentang resiliensi,
+             mengajarkan kita bahwa perjalanan tidak selalu harus lurus untuk sampai pada keindahan. Dari setiap tanjakan terjal, 
+             selalu ada pemandangan yang membuat semua perjuangan terbayar lunas.
+        </p>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title" id="attractions">Tempat Wisata Populer</h2>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="kota tua malang.webp" alt="kota tua malang">
+                <div class="attraction-content">
+                    <h3>Kota Tua malang</h3>
+                    <p>Lihat tembok-tembok tua di Balai Kota Malang atau gereja Kayutangan. Catnya mungkin mengelupas, ada retak-retaknya. 
+                        Tapi justru itu yang bikin karakternya kuat dan bernilai. Bekas luka itu membuatnya unik dan punya cerita</p>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <img src="pantai parang dowo.jpg" alt="pantai parangdowo">
+                <div class="attraction-content">
+                    <h3>pantai parangdowo</h3>
+                    <p>Pasir pantainya tak sehalus di pantai lain.
+                     Butirannya lebih kasar, tapi justru itu yang membuatnya kuat menahan hempasan tanpa mudah tergerus..</p>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <img src="Kampung-Pelangi-di-Malang-Surabaya-1.jpg" alt="Kampung pelangi Malang">
+                <div class="attraction-content">
+                    <h3>Kampung pelangi Malang</h3>
+                    <p>Siapa sangka dari kampung kumuh di bantaran kali bisa jadi destinasi yang dikagumi banyak orang?
+                         Keindahannya justru lahir dari keterbatasan..</p>
+                </div>
+            </div>
+        </div>
+
+      <h2 class="section-title" id="itinerary">Rencana Perjalanan Healing</h2>
+<div class="itinerary">
+    <h3>1 Hari di Malang untuk Memulihkan Hati</h3>
+    
+    <div class="itinerary-item" data-time="🕘 09:00" data-title="Tugu Pahlawan" data-desc="Mulai perjalanan healing di Tugu Pahlawan" data-details="Biarkan sejarah mengingatkanmu pada kekuatan dalam dirimu. Tugu Pahlawan bukan sekadar monumen, tapi simbol ketangguhan rakyat Surabaya yang pantang menyerah.">
+        <span class="itinerary-time">🕘 09:00</span>
+        <span class="itinerary-desc">Mulai di Tugu/Alun-alun Malang, Duduk, lihat orang lalu-lalang. Sadari bahwa dunia terus berputar, dan lo adalah bagian dari putaran itu.</span>
+    </div>
+    
+    <div class="itinerary-item" data-time="🕛 12:00" data-title="Kampung Warna-Warni Jodipan" data-desc="Buktikan bahwa keindahan bisa lahir dari keterpurukan" data-details="SKampung Warna-Warni Jodipan, Buktikan bahwa keindahan bisa lahir dari keterpurukan">
+        <span class="itinerary-time">🕛 12:00</span>
+        <span class="itinerary-desc">Kampung Warna-Warni Jodipan, Buktikan bahwa keindahan bisa lahir dari keterpurukan</span>
+    </div>
+    
+    <div class="itinerary-item" data-time="🕑 14:00" data-title="Jalan Ijen" data-desc="JBerdiri teguh, biarkan zaman berlalu di sekitarmu" data-details="Jalan Ijen,Berdiri teguh, biarkan zaman berlalu di sekitarmu.">
+        <span class="itinerary-time">🕑 14:00</span>
+        <span class="itinerary-desc">Jalan Ijen,Berdiri teguh, biarkan zaman berlalu di sekitarmu</span>
+    </div>
+    
+    <div class="itinerary-item" data-time="🕔 17:00" data-title="Puncak Batu Night Spectacular" data-desc="Bahkan setelah gelap, cahaya akan selalu menemukan caranya untuk bersinar." data-details="Puncak Batu Night Spectacular, Bahkan setelah gelap, cahaya akan selalu menemukan caranya untuk bersinar.">
+        <span class="itinerary-time">🕔 17:00</span>
+        <span class="itinerary-desc">Puncak Batu Night Spectacular, Bahkan setelah gelap, cahaya akan selalu menemukan caranya untuk bersinar.</span>
+    </div>
+</div>
+
+        <center>
+            <a href="index.html" class="back-btn">← Kembali ke Homepage</a>
+        </center>
+    </section>
+
+    <script>
+const itineraryModal = document.querySelector('.itinerary-modal');
+const itineraryCloseBtn = document.querySelector('.itinerary-close');
+const itineraryItems = document.querySelectorAll('.itinerary-item');
+
+itineraryItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const time = item.getAttribute('data-time');
+        const title = item.getAttribute('data-title');
+        const desc = item.getAttribute('data-desc');
+        const details = item.getAttribute('data-details');
+        
+        document.getElementById('modal-time').textContent = time;
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-desc').textContent = desc;
+        document.getElementById('modal-details').textContent = details;
+        
+        itineraryModal.style.display = 'flex';
+    });
+});
+
+itineraryCloseBtn.addEventListener('click', () => {
+    itineraryModal.style.display = 'none';
+});
+
+itineraryModal.addEventListener('click', (e) => {
+    if(e.target === itineraryModal) {
+        itineraryModal.style.display = 'none';
+    }
+});
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const overlay = document.querySelector('.fade-overlay');
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if(href && href.endsWith('.html')) {
+                    e.preventDefault();
+                    overlay.classList.add('fade-out');
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 500);
+                }
+            });
+        });
+    </script>
+<div class="itinerary-modal">
+    <div class="itinerary-modal-content">
+        <span class="itinerary-close">&times;</span>
+        <div class="modal-time" id="modal-time"></div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-details">
+            <h4>💖 Healing Moment:</h4>
+            <p id="modal-details"></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
